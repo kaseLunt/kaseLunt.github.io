@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Kase Lunt — Systems & Forward-Deployed Engineer building deterministic AI agent tooling (Faultline), Rust/WASM autonomy simulation (Skein), and production web platforms.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#141413">
+  <title>Kase Lunt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz@1,6..72&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141413'/%3E%3Cpath d='M10 8v16M10 16l8-8M14 12l8 12' stroke='%23ededeb' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('kl-theme');
+        if (t === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <!-- Top Row & Intro -->
+    <header class="top-row">
+      <h1>Kase Lunt</h1>
+      <button type="button" class="text-btn theme-btn" id="theme-toggle" aria-label="Toggle color theme">Light</button>
+    </header>
+
+    <section class="intro" aria-label="Introduction">
+      <p>
+        <em>Building deterministic systems and resilient interfaces.</em> Software engineer at Edwise Group, where I lead architecture and state-leadership technical reviews for the Nebraska Department of Education portal and authored our internal shared UI component library.
+      </p>
+      <p>
+        My independent work lives at the failure boundary&mdash;testing tool-using AI agents under network chaos in TypeScript, and simulating autonomous multi-drone coordination under contested radio in Rust and WebAssembly.
+      </p>
+    </section>
+
+    <!-- 3-Column Borderless Index -->
+    <nav class="index-grid" aria-label="Selected systems, work, and links">
+      <div class="index-col">
+        <p class="col-label">Systems</p>
+        <ul class="index-list">
+          <li class="index-item">
+            <a class="index-title" href="https://kaselunt.github.io/faultline/" target="_blank" rel="noopener noreferrer">Faultline<span class="arrow" aria-hidden="true">&#8599;</span></a>
+            <span class="index-desc">Deterministic chaos &amp; replay proxy for MCP and HTTP agents.</span>
+          </li>
+          <li class="index-item">
+            <a class="index-title" href="https://kaselunt.github.io/skein/?tour=1" target="_blank" rel="noopener noreferrer">Skein<span class="arrow" aria-hidden="true">&#8599;</span></a>
+            <span class="index-desc">50-drone Rust/WASM simulation under contested radio.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="index-col">
+        <p class="col-label">Work</p>
+        <ul class="index-list">
+          <li class="index-item">
+            <span class="index-title">NDE Portal</span>
+            <span class="index-desc">Lead engineer on statewide platform for thousands of users.</span>
+          </li>
+          <li class="index-item">
+            <span class="index-title">Shared UI System</span>
+            <span class="index-desc">Internal component library driving cross-app rewrites at Edwise.</span>
+          </li>
+          <li class="index-item">
+            <span class="index-title">MASTERed</span>
+            <span class="index-desc">Greenfield .NET platform built from schema to full refactor.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="index-col">
+        <p class="col-label">Elsewhere</p>
+        <ul class="index-list">
+          <li class="index-item">
+            <a class="index-title" href="https://github.com/kaseLunt" target="_blank" rel="noopener noreferrer">GitHub<span class="arrow" aria-hidden="true">&#8599;</span></a>
+            <span class="index-desc">Source &amp; commit history.</span>
+          </li>
+          <li class="index-item">
+            <a class="index-title" href="https://www.linkedin.com/in/kase-lunt/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="arrow" aria-hidden="true">&#8599;</span></a>
+            <span class="index-desc">Experience &amp; background.</span>
+          </li>
+          <li class="index-item">
+            <a class="index-title" href="Kase_Lunt_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume<span class="arrow" aria-hidden="true">&#8599;</span></a>
+            <span class="index-desc">One-page PDF.</span>
+          </li>
+          <li class="index-item">
+            <button type="button" class="text-btn copy-link" id="copy-email" data-email="kaselunt.dev@gmail.com">kaselunt.dev@gmail.com</button>
+            <span class="index-desc" id="copy-email-hint" aria-live="polite">Click to copy email.</span>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- System 1: Faultline -->
+    <section class="section" id="faultline" aria-labelledby="faultline-heading">
+      <div class="section-head">
+        <h2 id="faultline-heading">Faultline</h2>
+        <div class="section-links">
+          <a href="https://github.com/kaseLunt/faultline" target="_blank" rel="noopener noreferrer">GitHub<span class="arrow" aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+
+      <p class="section-prose">
+        When a tool call times out <em>after</em> committing state downstream, naive agents blindly retry and corrupt real records. Faultline sits between an HTTP/SSE or MCP <code>stdio</code> agent and its tools, injecting six seeded wire faults (<code>2,961</code> LOC strict TypeScript, <code>1</code> runtime dependency) to prove recovery invariants hold.
+      </p>
+
+      <figure class="stage-figure">
+        <div class="stage">
+          <a class="stage-viewport stage-viewport-fl" href="https://kaselunt.github.io/faultline/" target="_blank" rel="noopener noreferrer" aria-label="Open live Faultline chaos trace inspector">
+            <img
+              id="fl-img"
+              class="stage-media"
+              src="assets/faultline-scorecard.png"
+              alt="Faultline chaos trace showing NaiveBillingAgent failing ambiguous-timeout with a duplicate refund committed after HTTP 504"
+              width="1840"
+              height="1120"
+              loading="eager"
+            >
+          </a>
+        </div>
+        <figcaption class="stage-caption">
+          Call <code>#3</code> commits before HTTP <code>504</code>; a retry double-charges at <code>#4</code> &mdash; <a href="https://kaselunt.github.io/faultline/" target="_blank" rel="noopener noreferrer">open live trace</a>.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- System 2: Skein -->
+    <section class="section-plain" id="skein" aria-labelledby="skein-heading">
+      <div class="section-head">
+        <h2 id="skein-heading">Skein</h2>
+        <div class="section-links">
+          <a href="https://github.com/kaseLunt/skein" target="_blank" rel="noopener noreferrer">GitHub<span class="arrow" aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+
+      <p class="section-prose">
+        When 50 autonomous drones are tracking moving vehicles through mountain canyons and radio links fail, they cannot wait on a central server. Skein runs a deterministic Rust simulation in WebAssembly (<code>2.8 ms/tick</code>, bit-exact <code>BLAKE3</code> parity with <code>x86_64</code>) where nearby drones auction handoffs peer-to-peer before ridges block their cameras&mdash;enforced at compile time so the console never sees ground truth an isolated drone has not reported.
+      </p>
+
+      <figure class="stage-figure">
+        <div class="stage">
+          <a class="stage-viewport stage-viewport-sk" href="https://kaselunt.github.io/skein/?tour=2" target="_blank" rel="noopener noreferrer" aria-label="Open live Skein 3D WebAssembly handoff tour">
+            <video
+              id="sk-video"
+              class="stage-media"
+              src="assets/skein-handoff-3d.mp4"
+              poster="assets/skein-handoff-poster.png"
+              autoplay
+              loop
+              muted
+              playsinline
+            ></video>
+          </a>
+        </div>
+        <figcaption class="stage-caption">
+          <code>D19</code> predicts a ridge blocking its camera and auctions <code>T017</code> to <code>D35</code> &mdash; <a href="https://kaselunt.github.io/skein/?tour=1" target="_blank" rel="noopener noreferrer">take the tour</a>.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Closing Now Section -->
+    <section class="section" id="now" aria-labelledby="now-heading">
+      <h2 id="now-heading">Now</h2>
+      <div class="now-copy">
+        <p>
+          At Edwise Group (<code>2024&ndash;present</code>), I work directly with state agency leadership to turn operational requirements into relational schemas, <code>.NET</code> APIs, Angular/TypeScript interfaces, and shared UI primitives&mdash;owning systems from technical discovery and acceptance criteria through SQL Server stored-procedure tuning and production support.
+        </p>
+        <p>
+          I believe <em>every boundary that matters should be enforced by a machine</em>: <code>check_boundary.py</code> blocking ground-truth imports at compile time in Skein, strict <code>&le;380 LOC</code> and <code>0 any</code> gates in Faultline, and deterministic seeds so every failure replays identically. B.S. in Computer Science from Arizona State University (<code>3.8</code> GPA); Google Cloud and HashiCorp Terraform certified.
+        </p>
+      </div>
+    </section>
+
+    <footer class="quiet-footer">
+      <span>Kase Lunt</span>
+      <span>Phoenix, AZ &middot; Systems &amp; Forward-Deployed Engineering</span>
+    </footer>
+  </main>
+</body>
+</html>
